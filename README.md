@@ -99,3 +99,7 @@ node --test tests/*.test.js
 - **Native host logs**: check `$TMPDIR/zen-rp-host.log` on macOS/Linux (or `%TEMP%\zen-rp-host.log` on Windows).
 - **Native host not detected in Zen Browser**: re-run `./native-host/install.sh` (which installs into both `Mozilla/NativeMessagingHosts` and `zen/NativeMessagingHosts`) and restart Zen Browser.
 - **Activity not visible on Discord**: make sure the Discord desktop client is open and **Activity Privacy → Share your detected activity with others** is enabled.
+
+## License
+
+Released under the [MIT License](./LICENSE).
