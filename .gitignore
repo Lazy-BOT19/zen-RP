@@ -1,0 +1,25 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Generated native host launcher & manifests (contain local absolute paths)
+native-host/zen-rp-launcher.sh
+native-host/zen-rp-launcher.bat
+native-host/zen_rp.json
+
+# Build artifacts & logs
+dist/
+*.xpi
+*.zip
+*.log
+node_modules/

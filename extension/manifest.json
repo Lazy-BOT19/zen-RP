@@ -1,0 +1,60 @@
+{
+  "manifest_version": 2,
+  "name": "Zen-RP — Discord Rich Presence",
+  "version": "1.0.0",
+  "description": "Discord Rich Presence universelle pour Mozilla Firefox et Zen Browser : YouTube Music, YouTube et détection automatique de tous les médias web avec temps restant et état de lecture.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zen-rp@local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "icons": {
+    "48": "icons/icon-48.svg",
+    "96": "icons/icon-96.svg"
+  },
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "tabs",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "shared/presence-builder.js",
+      "shared/poster-resolver.js",
+      "background/background.js"
+    ],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/media-hook-injector.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "extractors/youtube-music.js",
+        "extractors/youtube.js",
+        "extractors/universal.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    "content/page-hook.js"
+  ],
+  "browser_action": {
+    "default_title": "Zen-RP — Discord Rich Presence",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.svg",
+      "96": "icons/icon-96.svg"
+    }
+  }
+}
