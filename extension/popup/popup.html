@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Zen-RP</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon-48.svg" alt="Zen-RP" class="brand-icon">
+        <div>
+          <h1>Zen-RP</h1>
+          <span class="subtitle">Discord Rich Presence</span>
+        </div>
+      </div>
+      <label class="switch" title="Activer / Désactiver la Rich Presence">
+        <input type="checkbox" id="toggle-enabled">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="status">Statut</button>
+      <button class="tab-btn" data-tab="settings">Réglages</button>
+    </nav>
+
+    <!-- STATUS TAB -->
+    <section id="tab-status" class="tab-panel active">
+      <div class="status-bar" id="connection-box">
+        <div class="status-left">
+          <span class="dot" id="status-dot"></span>
+          <div class="status-text">
+            <strong id="status-title">Connexion…</strong>
+            <small id="status-detail"></small>
+          </div>
+        </div>
+        <button class="icon-btn" id="btn-reconnect" title="Reconnecter / Actualiser">↻</button>
+      </div>
+
+      <div id="missing-client-banner" class="banner hidden">
+        <strong>Client ID Discord requis</strong>
+        <p>Ouvrez l’onglet <b>Réglages</b> et collez l’ID de votre application Discord.</p>
+      </div>
+
+      <div id="preview-card" class="preview-card hidden">
+        <div class="preview-header">
+          <span class="activity-verb" id="preview-verb">Écoute</span>
+          <span class="site-pill" id="preview-site">YouTube Music</span>
+        </div>
+
+        <div class="preview-body">
+          <div class="artwork-wrap">
+            <img id="preview-artwork" alt="" class="artwork">
+            <span class="state-badge" id="preview-state-badge">▶</span>
+          </div>
+          <div class="media-meta">
+            <div class="media-title" id="preview-title"></div>
+            <div class="media-artist" id="preview-artist"></div>
+            <div class="media-state-line" id="preview-state-text"></div>
+          </div>
+        </div>
+
+        <div class="progress-section" id="progress-section">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-times">
+            <span id="time-elapsed">00:00</span>
+            <span id="time-remaining">-00:00 restant</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="empty-card" class="empty-card">
+        <div class="empty-icon">🎧</div>
+        <div class="empty-title">Aucun média détecté</div>
+        <div class="empty-sub">Lancez une musique sur YouTube Music, une vidéo sur YouTube ou n’importe quel média web.</div>
+      </div>
+
+      <div class="quick-controls">
+        <div class="control-row">
+          <span>YouTube Music</span>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-ytm">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="control-row">
+          <span>YouTube</span>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-yt">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="control-row">
+          <span>Détection universelle (autres sites)</span>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-universal">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="control-row">
+          <span>Afficher l’état en pause</span>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-paused">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div id="site-action-row" class="site-action hidden">
+        <button id="btn-toggle-domain" class="secondary-btn"></button>
+      </div>
+    </section>
+
+    <!-- SETTINGS TAB -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="field">
+        <label for="input-client-id">Discord Application Client ID *</label>
+        <input type="text" id="input-client-id" placeholder="ex: 1234567890123456789" autocomplete="off">
+        <small>Créez une app sur <code>discord.com/developers/applications</code> et copiez son <b>Application ID</b>.</small>
+      </div>
+
+      <details class="advanced-ids">
+        <summary>Client IDs dédiés (optionnel)</summary>
+        <div class="field">
+          <label for="input-ytm-id">Client ID YouTube Music</label>
+          <input type="text" id="input-ytm-id" placeholder="Laisser vide = ID principal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="input-yt-id">Client ID YouTube</label>
+          <input type="text" id="input-yt-id" placeholder="Laisser vide = ID principal" autocomplete="off">
+        </div>
+      </details>
+
+      <div class="field">
+        <label for="select-display-type">Texte principal dans la liste Discord</label>
+        <select id="select-display-type">
+          <option value="2">Titre du média (ex: Écoute Nom du titre)</option>
+          <option value="1">Artiste / Chaîne</option>
+          <option value="0">Nom de l’application Discord</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="input-pause-timeout">Effacer après pause prolongée (minutes, 0 = jamais)</label>
+        <input type="number" id="input-pause-timeout" min="0" max="180" step="1">
+      </div>
+
+      <div class="quick-controls compact">
+        <div class="control-row">
+          <span>Afficher le temps restant</span>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-remaining">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="control-row">
+          <span>Afficher le bouton lien</span>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-buttons">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="control-row">
+          <span>Affiches auto (IMDb / TVmaze / Jikan)</span>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-posters">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="control-row">
+          <span>Détecter en navigation privée</span>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-incognito">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="input-ignored">Domaines ignorés (un par ligne)</label>
+        <textarea id="input-ignored" rows="3" placeholder="example.com&#10;intranet.local"></textarea>
+      </div>
+
+      <div class="save-bar">
+        <button id="btn-save" class="primary-btn">Enregistrer</button>
+        <span id="save-feedback" class="save-feedback"></span>
+      </div>
+    </section>
+  </div>
+
+  <script src="../shared/presence-builder.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
