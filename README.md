@@ -9,9 +9,9 @@ A lightweight, zero-dependency WebExtension + local Native Messaging host that d
 - **Universal Media Detector**: works across virtually any website (Spotify Web, SoundCloud, Deezer, Twitch, Netflix, Crunchyroll, Vimeo, Arte, HTML5 `<audio>` / `<video>`, Shadow DOM players, and cross-origin embedded iframes) via `navigator.mediaSession` interception and DOM scanning.
 - **Automatic Poster Lookup for Streaming Sites**: cleans streaming page titles (e.g., movie year, `S01E03` / episode numbers) and automatically fetches official posters from free, zero-API-key public endpoints (**IMDb Suggestion**, **TVmaze**, and **Jikan / MyAnimeList**) with local caching when embedded iframe players do not expose artwork.
 - **Remaining Time & Playback State**:
-  - **Playing**: live Discord progress bar and remaining-time countdown adjusted for playback speed (`playbackRate`).
-  - **Paused**: stops the timer and clearly displays the paused state with frozen remaining time (`⏸ En pause (-MM:SS)`).
-  - **Live**: elapsed timer with a live indicator (`🔴 En direct`).
+  - **Playing**: live Discord progress bar and remaining-time countdown adjusted for playback speed.
+  - **Paused**: stops the timer and clearly displays the paused state with frozen remaining time.
+  - **Live**: elapsed timer with a live indicator.
 - **Privacy & Multi-Tab Priority**: smart active/unmuted tab selection, private/incognito windows ignored by default, per-domain ignore list, and global/per-source toggles.
 
 ## Project Structure
